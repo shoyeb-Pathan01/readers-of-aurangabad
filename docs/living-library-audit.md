@@ -14,6 +14,6 @@ Base: production branch master at 6fac866. Work stays on redesign. Phase one cha
 | /admin and six subroutes | Protected dashboard, books, gallery, meetups, members, reviews and settings | No authorization, page data or mutation changes. Existing local/static UI remains local/static. |
 | /robots.txt, /sitemap.xml and error views | Search metadata and error handling | Routes and error logic unchanged. Shared marks and tokens carry through. |
 
-The older architectural artwork is retained as a source asset, not used in the redesigned shell or homepage. Its arch is replaced visually by a book mark and double-line manuscript frames. No database integration was added or removed. Avoid treating hard-coded content or client-side prototype state as verified live records.
+The original community logo is used unchanged in the shell and on the homepage cover, per the owner’s explicit direction. The monument arch is part of the supplied logo only. The surrounding layout uses double-line manuscript frames, not architectural arches. No database integration was added or removed. Avoid treating hard-coded content or client-side prototype state as verified live records.
 
 The remaining layouts await approval. Review the homepage in light and dark modes, mobile navigation and the treatment of the book cover before reworking other pages.

@@ -1,4 +1,4 @@
-import { BookOpen } from "lucide-react"
+import Image from "next/image"
 
 export function ManuscriptDivider({ className }: { className?: string }) {
   return <span className={`ll-rule inline-block w-12 border-t-[3px] border-double border-[var(--ll-gold)] ${className ?? ""}`} aria-hidden="true" />
@@ -6,6 +6,7 @@ export function ManuscriptDivider({ className }: { className?: string }) {
 
 export function LogoMark({
   className,
+  sizes = "48px",
   decorative = false,
 }: {
   className?: string
@@ -13,12 +14,14 @@ export function LogoMark({
   decorative?: boolean
 }) {
   return (
-    <span role={decorative ? undefined : "img"}
-      aria-hidden={decorative ? true : undefined}
-      aria-label={decorative ? undefined : "Readers of Aurangabad"}
-      className={`inline-grid shrink-0 place-items-center border border-[var(--ll-gold)] bg-[var(--ll-emerald)] text-[#fffbf2] ${className ?? ""}`}>
-      <BookOpen size={19} strokeWidth={1.5} aria-hidden="true" />
-    </span>
+    <Image
+      src="/logo.png"
+      alt={decorative ? "" : "Readers of Aurangabad"}
+      className={`shrink-0 object-contain ${className ?? ""}`}
+      width={508}
+      height={512}
+      sizes={sizes}
+    />
   )
 }
 

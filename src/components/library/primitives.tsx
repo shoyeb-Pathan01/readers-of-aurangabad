@@ -1,6 +1,7 @@
 import Link from "next/link"
-import { ArrowUpRight, BookOpen } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { LogoMark } from "@/lib/mughal-patterns"
 
 export function ManuscriptFrame({ className }: { className?: string }) {
   return (
@@ -16,7 +17,7 @@ export function ManuscriptFrame({ className }: { className?: string }) {
 }
 
 export function LibraryMark({ className }: { className?: string }) {
-  return <span className={cn("ll-mark", className)} aria-hidden="true"><BookOpen size={19} strokeWidth={1.5} /></span>
+  return <LogoMark className={cn("ll-mark", className)} sizes="(min-width: 896px) 46px, 40px" decorative />
 }
 
 export function LibraryHeading({ id, title, subtitle }: { id: string; title: string; subtitle?: string }) {

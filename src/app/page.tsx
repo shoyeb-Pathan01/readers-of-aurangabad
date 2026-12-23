@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowDown, BookOpen, CalendarDays, MessageCircle, Search, Users } from "lucide-react"
 import { READING_JOURNEY_STEPS } from "@/lib/constants"
+import { LogoMark } from "@/lib/mughal-patterns"
 import { LibraryCard, LibraryHeading, LibraryLink, ManuscriptFrame } from "@/components/library/primitives"
 import { HomeMotion } from "@/components/library/home-motion"
 import { QuoteShelf } from "@/components/library/quote-shelf"
@@ -30,8 +31,7 @@ export default function Home() {
               <ManuscriptFrame />
               <div className="ll-imprint">
                 <span>A community reading journal</span>
-                <BookOpen size={42} strokeWidth={1.05} />
-                <div>Readers of<br /><em>Aurangabad</em></div>
+                <LogoMark className="ll-volume-logo" sizes="(min-width: 784px) 196px, 42vw" decorative />
                 <i />
               </div>
             </div>
