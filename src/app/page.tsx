@@ -73,7 +73,7 @@ html:not([data-theme="dark"]) .ll-cover-opening .ll-volume-leaf { animation:none
           </div>
         </div>
         <div className="ll-frontispiece">
-          <input type="checkbox" className="ll-quill-toggle" id="ll-quill-toggle" aria-label="Open or close the book" aria-controls="ll-quill-pages" />
+          <input type="checkbox" className="ll-quill-toggle" id="ll-quill-toggle" aria-label="Open or close the Readers of Aurangabad book" aria-controls="ll-quill-pages" />
           <div className="ll-volume">
             <div className="ll-volume-paper">
               <ManuscriptFrame />
