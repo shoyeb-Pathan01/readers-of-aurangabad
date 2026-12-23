@@ -1,34 +1,35 @@
 import type { Metadata } from "next"
-import { Cormorant_Garamond, Inter, Libre_Baskerville, Caveat } from "next/font/google"
+import { Cormorant_Garamond, Inter, Source_Serif_4, Noto_Nastaliq_Urdu } from "next/font/google"
 import "./globals.css"
+import "./living-library.css"
 import { Providers } from "@/components/providers"
 import { Nav } from "@/components/layout/nav"
 import { Footer } from "@/components/layout/footer"
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-heading",
+  style: ["normal", "italic"],
+  variable: "--type-heading",
   display: "swap",
 })
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--type-ui",
   display: "swap",
 })
 
-const libreBaskerville = Libre_Baskerville({
+const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-quote",
+  style: ["normal", "italic"],
+  variable: "--type-body",
   display: "swap",
 })
 
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-script",
+const urdu = Noto_Nastaliq_Urdu({
+  subsets: ["arabic"],
+  variable: "--type-urdu",
+  preload: false,
   display: "swap",
 })
 
@@ -56,7 +57,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${cormorant.variable} ${inter.variable} ${libreBaskerville.variable} ${caveat.variable}`}
+      className={`${cormorant.variable} ${inter.variable} ${sourceSerif.variable} ${urdu.variable}`}
     >
       <head>
         <script
@@ -77,8 +78,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-[--bg-base] text-[--text-primary] font-body antialiased">
         <Providers>
+          <a href="#main-content" className="ll-skip">Skip to content</a>
           <Nav />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
           <Footer />
         </Providers>
       </body>

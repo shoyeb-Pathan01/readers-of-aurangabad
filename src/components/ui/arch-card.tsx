@@ -68,17 +68,7 @@ export function ArchCard({ children, className, href, tilt = true, torn = false,
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <svg
-        className="absolute top-0 left-0 w-full h-8 md:h-10 pointer-events-none z-10"
-        viewBox="0 0 400 40"
-        preserveAspectRatio="none"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <path d="M0 40V8 Q50 -2 100 4 Q150 10 200 0 Q250 10 300 4 Q350 -2 400 8V40H0Z" className="fill-[--bg-base]" opacity="0.9" />
-        <path d="M0 40V8 Q50 -2 100 4 Q150 10 200 0 Q250 10 300 4 Q350 -2 400 8V40" stroke="var(--accent-brass)" strokeWidth="0.5" fill="none" opacity="0.3" />
-      </svg>
+      <span className="pointer-events-none absolute inset-1.5 border border-[var(--ll-thread)] opacity-55" aria-hidden="true" />
       <div className="relative z-20 pt-8 md:pt-10 h-full">{children}</div>
     </div>
   )

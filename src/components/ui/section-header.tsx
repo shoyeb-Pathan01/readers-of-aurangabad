@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils"
-import { DomeDivider } from "@/lib/mughal-patterns"
+import { ManuscriptDivider } from "@/lib/mughal-patterns"
 
 interface SectionHeaderProps {
   title: string
@@ -18,7 +18,7 @@ export function SectionHeader({ title, subtitle, className }: SectionHeaderProps
           {subtitle}
         </p>
       )}
-      <DomeDivider className="mt-4 text-[--accent-brass]" />
+      <ManuscriptDivider className="mt-4 text-[--accent-brass]" />
     </div>
   )
 }
