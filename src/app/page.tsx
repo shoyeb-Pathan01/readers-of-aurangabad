@@ -13,6 +13,59 @@ export default function Home() {
   return (
     <div className="ll-home">
       <HomeMotion />
+      <style>{`
+/* The original book remains the closed state, unmodified in size or artwork. */
+.ll-quill-toggle,.ll-quill-spread,.ll-quill-hit { display:none; }
+html:not([data-theme="dark"]) .ll-quill-toggle { display:block; position:absolute; width:1px; height:1px; opacity:0; }
+html:not([data-theme="dark"]) .ll-quill-hit { display:block; position:absolute; z-index:4; inset:.6rem 11% 1rem; cursor:pointer; border-radius:6px; }
+.ll-quill-hit span { position:absolute; inset:auto 0 -.46rem; text-align:center; font:600 .72rem/1.3 var(--font-ui),Arial,sans-serif; color:var(--ll-link-ink); }
+.ll-quill-hit .ll-quill-close-label,.ll-quill-toggle:checked ~ .ll-quill-hit .ll-quill-open-label { display:none; }
+.ll-quill-toggle:checked ~ .ll-quill-hit .ll-quill-close-label { display:block; }
+.ll-quill-toggle:focus-visible ~ .ll-quill-hit { outline:2px solid var(--ll-focus); outline-offset:6px; }
+html:not([data-theme="dark"]) .ll-quill-spread {
+  display:grid; grid-template-columns:1fr 1fr; position:absolute;
+  inset:1% calc(-1 * clamp(.55rem,3.4vw,2.5rem)) 1%; z-index:3;
+  perspective:1100px; visibility:hidden; pointer-events:none;
+  transition:visibility 0s 1400ms;
+}
+html:not([data-theme="dark"]) .ll-quill-toggle:checked ~ .ll-volume .ll-quill-spread { visibility:visible; transition-delay:0ms; }
+html:not([data-theme="dark"]) .ll-volume-face { transform-origin:5% center; backface-visibility:hidden; transition:transform 2s cubic-bezier(.42,0,.25,1); }
+html:not([data-theme="dark"]) .ll-quill-toggle:checked ~ .ll-volume .ll-volume-face { transform:rotate(4deg) rotateY(-176deg); }
+html:not([data-theme="dark"]) .ll-cover-opening .ll-volume-leaf { animation:none; }
+.ll-quill-paper {
+  position:relative; min-inline-size:0; color:#33271c; border:1px solid #cdb99b;
+  backface-visibility:hidden; box-shadow:0 .9rem 1.75rem -.8rem #30241c55; opacity:0;
+  transition:transform 2s cubic-bezier(.42,0,.25,1),opacity 650ms ease;
+}
+.ll-quill-paper .ll-frame { inset:6%; --ll-thread:#cbb18a; }
+.ll-quill-left { border-radius:9px 1px 2px 9px; transform:rotateY(89deg); transform-origin:right center; background:linear-gradient(270deg,#e2d5bd,#fffdf8 14%,#fff 90%); }
+.ll-quill-right { border-radius:1px 9px 9px 2px; transform:rotateY(-89deg); transform-origin:left center; background:linear-gradient(90deg,#e2d5bd,#fffdf8 14%,#fff 90%); }
+.ll-quill-toggle:checked ~ .ll-volume .ll-quill-paper { transform:rotateY(0deg); opacity:1; }
+.ll-quill-quote {
+  position:absolute; z-index:1; inset:45% 12% auto 13%; margin:0; line-height:1.4;
+  font-family:var(--font-heading),Georgia,serif; font-style:italic; font-size:clamp(.62rem,2.35vw,1.32rem);
+}
+.ll-quill-line { display:block; width:max-content; max-width:100%; clip-path:inset(0 100% 0 0); }
+.ll-quill-toggle:checked ~ .ll-volume .ll-quill-first { animation:ll-quill-ink 620ms linear 1.85s both; }
+.ll-quill-toggle:checked ~ .ll-volume .ll-quill-second { animation:ll-quill-ink 740ms linear 2.6s both; }
+@keyframes ll-quill-ink { to { clip-path:inset(0); } }
+.ll-quill-travel { position:absolute; z-index:2; inset:45% 12% auto 13%; height:2.8em; opacity:0; font-size:clamp(.62rem,2.35vw,1.32rem); }
+.ll-quill-pen { position:absolute; width:clamp(1.4rem,5vw,2.75rem); height:auto; left:0; top:0; translate:-3% -82%; }
+.ll-quill-toggle:checked ~ .ll-volume .ll-quill-travel { animation:ll-quill-write 1.65s linear 1.8s both; }
+@keyframes ll-quill-write {
+  0% { opacity:0; transform:translate(0,0); }
+  6% { opacity:1; transform:translate(0,0); }
+  41% { opacity:1; transform:translate(61%,.03em) rotate(4deg); }
+  50% { opacity:1; transform:translate(0,1.4em); }
+  93% { opacity:1; transform:translate(80%,1.43em) rotate(4deg); }
+  100% { opacity:0; transform:translate(84%,1.12em); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ll-quill-spread,.ll-quill-paper,.ll-volume-face { transition:none!important; }
+  .ll-quill-toggle:checked ~ .ll-volume .ll-quill-line { animation:none; clip-path:none; }
+  .ll-quill-toggle:checked ~ .ll-volume .ll-quill-travel { animation:none; }
+}
+`}</style>
       <section className="ll-hero ll-shell" aria-labelledby="readers-title">
         <div className="ll-hero-copy">
           <p className="ll-label"><span aria-hidden="true" />A reading community in Aurangabad</p>
@@ -24,10 +77,11 @@ export default function Home() {
             <Link href="#inside-the-journal" className="ll-link"><span>Turn the page</span><ArrowDown size={16} aria-hidden="true" /></Link>
           </div>
         </div>
-        <div className="ll-frontispiece" aria-hidden="true">
+        <div className="ll-frontispiece">
+          <input type="checkbox" className="ll-quill-toggle" id="ll-quill-toggle" aria-label="Open or close the book" aria-controls="ll-quill-pages" />
           <div className="ll-volume">
-            <div className="ll-volume-paper"><ManuscriptFrame /></div>
-            <div className="ll-volume-face">
+            <div className="ll-volume-paper" aria-hidden="true"><ManuscriptFrame /></div>
+            <div className="ll-volume-face" aria-hidden="true">
               <ManuscriptFrame />
               <div className="ll-imprint">
                 <span>A community reading journal</span>
@@ -37,7 +91,27 @@ export default function Home() {
             </div>
             <div className="ll-volume-leaf" />
             <span className="ll-ribbon" />
+            <div className="ll-quill-spread" id="ll-quill-pages">
+              <div className="ll-quill-paper ll-quill-left" aria-hidden="true"><ManuscriptFrame /></div>
+              <div className="ll-quill-paper ll-quill-right">
+                <ManuscriptFrame />
+                <blockquote className="ll-quill-quote">
+                  <span className="ll-quill-line ll-quill-first">Bring a book.</span>
+                  <span className="ll-quill-line ll-quill-second">Find your people.</span>
+                </blockquote>
+                <div className="ll-quill-travel"><svg className="ll-quill-pen" viewBox="0 0 64 76" aria-hidden="true" focusable="false">
+                  <path d="M12 61C20 42 22 31 31 20 39 10 48 5 60 3c-1 8-4 15-8 21l-6 2 3 2c-5 7-10 13-16 17l-5-1 1 4-14 13Z" fill="#c99b54" stroke="#79542c" strokeWidth="1.2"/>
+                  <path d="M12 61C26 43 46 18 60 3M23 44l1-11m8 2 10-3m-3-8 2-9m7 6 8-4" fill="none" stroke="#76502d" strokeWidth="1.2" strokeLinecap="round"/>
+                  <path d="m13 57 5 4-9 11-7 2 2-7Z" fill="#ad7838" stroke="#654324" strokeWidth="1.1"/>
+                  <path d="m2 74 7-8" fill="none" stroke="#654324" strokeWidth="1.1"/>
+                </svg></div>
+              </div>
+            </div>
           </div>
+          <label className="ll-quill-hit" htmlFor="ll-quill-toggle">
+            <span className="ll-quill-open-label">Open the book</span>
+            <span className="ll-quill-close-label">Close the book</span>
+          </label>
         </div>
       </section>
 
