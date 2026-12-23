@@ -1,9 +1,12 @@
 import Link from "next/link"
+import { ManuscriptFrame } from "@/components/library/primitives"
 import { LogoMark } from "@/lib/mughal-patterns"
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
+    <div className="ll-interior ll-interior-center">
+      <div className="ll-folio-center">
+      <ManuscriptFrame />
       <LogoMark className="mb-6 h-16 w-16 text-[--accent-brass]" sizes="64px" />
       <h1 className="font-heading text-6xl tracking-wider text-[--accent-brass-text]">404</h1>
       <p className="mt-4 font-heading text-xl text-[--text-primary]">
@@ -18,6 +21,7 @@ export default function NotFound() {
       >
         Return Home
       </Link>
+      </div>
     </div>
   )
 }

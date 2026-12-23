@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { LogoMark } from "@/lib/mughal-patterns"
+import { ManuscriptFrame } from "@/components/library/primitives"
 import { LoginButton } from "@/components/ui/auth-buttons"
 
 export const metadata: Metadata = {
@@ -9,10 +10,11 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-[70vh] flex-col items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-lg border border-[--border-hairline] bg-[--surface-card] p-8 amber-shadow text-center">
+    <div className="ll-interior ll-interior-center">
+      <div className="ll-folio-center">
+        <ManuscriptFrame />
         <LogoMark className="mx-auto h-12 w-12 text-[--accent-brass]" />
-        <h1 className="mt-4 font-heading text-xl tracking-wide text-[--text-primary]">
+        <h1 className="ll-folio-title">
           Welcome to Readers of Aurangabad
         </h1>
         <p className="mt-2 text-sm text-[--text-secondary]">

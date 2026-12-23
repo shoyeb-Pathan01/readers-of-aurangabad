@@ -16,4 +16,12 @@ Base: production branch master at 6fac866. Work stays on redesign. Phase one cha
 
 The original community logo is used unchanged in the shell and on the homepage cover, per the owner’s explicit direction. The monument arch is part of the supplied logo only. The surrounding layout uses double-line manuscript frames, not architectural arches. No database integration was added or removed. Avoid treating hard-coded content or client-side prototype state as verified live records.
 
-The remaining layouts await approval. Review the homepage in light and dark modes, mobile navigation and the treatment of the book cover before reworking other pages.
+
+## Phase two: remaining pages
+
+- Community: manuscript header, mission and organizer cards, and keyboard-operable FAQ.
+- Books: responsive catalog with existing recommendations, metadata and attributions visible without hover.
+- Meetups: the shared folio and card system restyle the existing schedule. The original hard-coded dates and registration behavior are unchanged.
+- Gallery: album metadata remains, with no fabricated photos. The native dialog supports keyboard arrows, Escape and focus return.
+- Contact: the original address and fields open a user-reviewed draft in the local email app; no backend sends or collects the form.
+- Login, error and not-found screens use the same folio treatment. Admin navigation is available on mobile, with unchanged authorization and data handling.

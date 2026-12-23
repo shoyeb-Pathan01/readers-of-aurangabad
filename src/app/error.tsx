@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
+import { ManuscriptFrame } from "@/components/library/primitives"
 import { LogoMark } from "@/lib/mughal-patterns"
 
 export default function Error({
@@ -15,7 +16,9 @@ export default function Error({
   }, [error])
 
   return (
-    <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
+    <div className="ll-interior ll-interior-center">
+      <div className="ll-folio-center">
+      <ManuscriptFrame />
       <LogoMark className="mb-6 h-16 w-16 text-[--accent-brass]" sizes="64px" />
       <h1 className="font-heading text-4xl tracking-wider text-[--accent-brass-text]">Something went wrong</h1>
       <p className="mt-4 text-sm text-[--text-secondary]">
@@ -27,6 +30,7 @@ export default function Error({
       >
         Try again
       </button>
+      </div>
     </div>
   )
 }

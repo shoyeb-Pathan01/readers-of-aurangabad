@@ -3,7 +3,7 @@
 import { Mail, MapPin, Send, Heart } from "lucide-react"
 import { SOCIAL_LINKS } from "@/lib/constants"
 import { SectionHeader } from "@/components/ui/section-header"
-import { ArchCard, ArchCardContent } from "@/components/ui/arch-card"
+import { ManuscriptCard, ManuscriptCardContent } from "@/components/ui/manuscript-card"
 import { GoldButton } from "@/components/ui/gold-button"
 import { FadeIn } from "@/components/ui/motion-wrapper"
 import { SocialIcons } from "@/components/ui/social-icons"
@@ -13,9 +13,9 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
 
   return (
-    <div className="py-20 md:py-24">
+    <div className="ll-interior">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
-        <SectionHeader
+        <SectionHeader primary
           title="Write to Us"
           subtitle="Have a question, a book to recommend, or just want to say hello? We would love to hear from you."
         />
@@ -40,7 +40,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="rounded-sm border border-[--accent-navy]/30 bg-[--surface-card] p-5 card-shadow-warm">
+              <div className="ll-index-entry p-5">
                 <h4 className="font-heading text-base tracking-wide text-[--accent-brass-text]">Connect With Us</h4>
                 <p className="mt-1 text-xs text-[--text-secondary]">
                   Follow us on social media for the latest updates.
@@ -57,25 +57,30 @@ export default function ContactPage() {
             </div>
           </FadeIn>
 
-          <FadeIn delay={0.1}>
-            <ArchCard>
-              <ArchCardContent className="pt-8 pb-6 px-6">
+          <FadeIn>
+            <ManuscriptCard>
+              <ManuscriptCardContent className="pt-2">
                 <div className="flex items-center gap-2 mb-1">
                   <Heart className="h-3.5 w-3.5 text-[--accent-burgundy]" />
                   <h3 className="font-heading text-lg tracking-wide text-[--accent-brass-text]">Send a Letter</h3>
                 </div>
                 <p className="text-xs text-[--text-secondary] mb-5">
-                  Suggest a book, share feedback, or just say hello. We read every message.
+                  Suggest a book, share feedback, or just say hello. The form opens a draft in your email app.
                 </p>
 
                 {submitted ? (
-                  <div className="rounded-sm border border-[--accent-emerald] bg-[--accent-emerald]/8 px-4 py-3 text-sm text-[--accent-emerald] card-shadow-warm">
-                    Thank you for your message. We will write back soon.
+                  <div role="status" className="rounded-sm border border-[--accent-emerald] bg-[--accent-emerald]/8 px-4 py-3 text-sm text-[--accent-emerald] card-shadow-warm">
+                    Your email app should open with a draft. Review it and send it from there.
                   </div>
                 ) : (
                   <form
                     onSubmit={(e) => {
                       e.preventDefault()
+                      const form = new FormData(e.currentTarget)
+                      const value = (field: string) => String(form.get(field) ?? "")
+                      const body = [value("message"), "", value("name"), value("email")].join("\r\n")
+                      const draft = `mailto:${SOCIAL_LINKS.email}?subject=${encodeURIComponent(value("subject"))}&body=${encodeURIComponent(body)}`
+                      window.location.href = draft
                       setSubmitted(true)
                     }}
                     className="space-y-4"
@@ -85,6 +90,7 @@ export default function ContactPage() {
                         <label htmlFor="name" className="block text-xs text-[--text-secondary] mb-1">Name</label>
                         <input
                           id="name"
+                          name="name"
                           type="text"
                           required
                           className="w-full rounded-sm border border-[--border-hairline] bg-[--bg-base] px-3 py-2 text-sm text-[--text-primary] placeholder-[--text-secondary] focus:border-[--accent-brass] focus:outline-none focus:ring-1 focus:ring-[--accent-brass] transition-all duration-400"
@@ -95,6 +101,7 @@ export default function ContactPage() {
                         <label htmlFor="email" className="block text-xs text-[--text-secondary] mb-1">Email</label>
                         <input
                           id="email"
+                          name="email"
                           type="email"
                           required
                           className="w-full rounded-sm border border-[--border-hairline] bg-[--bg-base] px-3 py-2 text-sm text-[--text-primary] placeholder-[--text-secondary] focus:border-[--accent-brass] focus:outline-none focus:ring-1 focus:ring-[--accent-brass] transition-all duration-400"
@@ -106,6 +113,7 @@ export default function ContactPage() {
                       <label htmlFor="subject" className="block text-xs text-[--text-secondary] mb-1">Subject</label>
                       <input
                         id="subject"
+                          name="subject"
                         type="text"
                         required
                         className="w-full rounded-sm border border-[--border-hairline] bg-[--bg-base] px-3 py-2 text-sm text-[--text-primary] placeholder-[--text-secondary] focus:border-[--accent-brass] focus:outline-none focus:ring-1 focus:ring-[--accent-brass] transition-all duration-400"
@@ -116,6 +124,7 @@ export default function ContactPage() {
                       <label htmlFor="message" className="block text-xs text-[--text-secondary] mb-1">Message</label>
                       <textarea
                         id="message"
+                          name="message"
                         required
                         rows={4}
                         className="w-full rounded-sm border border-[--border-hairline] bg-[--bg-base] px-3 py-2 text-sm text-[--text-primary] placeholder-[--text-secondary] focus:border-[--accent-brass] focus:outline-none focus:ring-1 focus:ring-[--accent-brass] transition-all duration-400 resize-none"
@@ -128,8 +137,8 @@ export default function ContactPage() {
                     </GoldButton>
                   </form>
                 )}
-              </ArchCardContent>
-            </ArchCard>
+              </ManuscriptCardContent>
+            </ManuscriptCard>
           </FadeIn>
         </div>
       </div>

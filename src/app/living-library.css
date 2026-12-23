@@ -233,3 +233,93 @@
 ::selection { background: var(--ll-emerald); color: #fffbf2; }
 
 .ll-rating { margin-inline-start: .5rem; color: var(--ll-accent-text); font: 620 .73rem var(--font-ui), sans-serif; }
+
+/* Interior folios and the catalog */
+.ll-interior {
+  padding-block: clamp(5.85rem, 9vw, 8rem) clamp(3.75rem, 7vw, 6rem);
+  background-color: var(--ll-page);
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb,var(--ll-thread) 12%,transparent) .32px,transparent .55px);
+  background-size: 5px 5px;
+  color: var(--ll-ink);
+}
+.ll-interior h1 { font-family: var(--font-heading),Georgia,serif; font-weight: 600; line-height: .95; letter-spacing: -.045em; text-wrap: balance; }
+.ll-interior :where(a,button,input,textarea,select):focus-visible { outline: 2px solid var(--ll-focus); outline-offset: 3px; }
+.ll-interior :where(a):not([class*="ll-link"]) { text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.ll-interior :where(a):hover { text-decoration-color: var(--ll-gold); }
+.ll-folio, .ll-folio-center {
+  position: relative; isolation: isolate; border: 1px solid var(--ll-edge); background-color: var(--ll-paper);
+  padding: clamp(2rem,5vw,4rem); box-shadow: 0 14px 28px -23px var(--ll-shadow);
+}
+.ll-folio::before, .ll-folio-center::before {
+  content: ""; position: absolute; inset: -1px auto -1px -1px; width: .35rem; background: var(--ll-emerald);
+}
+.ll-folio-copy { position: relative; }
+.ll-folio .ll-rule { display:block;width:2.2rem;border-top:3px double var(--ll-gold);margin-bottom:.65rem; }
+.ll-folio h1 { font-size: clamp(3.2rem, 7vw, 6.4rem); }
+.ll-folio p { margin-top:.7rem;max-width:52ch;color:var(--ll-muted);font-size:clamp(1rem,2vw,1.25rem);line-height:1.5; }
+.ll-interior-heading h2 { font-family: var(--font-heading),Georgia,serif; line-height: 1; }
+.ll-folio-title { margin-block: 1rem .4rem; font-size: clamp(2.1rem,4.5vw,3.25rem); }
+.ll-interior-center { display:grid; place-items:center; min-height: 70vh; padding-inline: 1.25rem; }
+.ll-folio-center { width: min(100%,35rem); text-align:center; }
+.ll-folio-center > img { margin-inline:auto; }
+.ll-folio-center > :not(.ll-frame) { position: relative; }
+.ll-index-entry { background: var(--ll-paper); border: 1px solid var(--ll-edge); border-inline-start: 3px solid var(--ll-emerald); }
+.ll-index-cta { margin-top:2rem; padding:1rem 1.3rem; display:flex; flex-wrap:wrap; gap:.2rem 1rem; align-items:center; }
+.ll-book-index { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); gap:1rem; margin-top:clamp(1.4rem,4vw,2.8rem); }
+.ll-index-book .ll-card-content { min-height:14rem; display:flex;flex-direction:column; gap:.5rem; padding:1.4rem 1.45rem 1.55rem 1.65rem; }
+.ll-index-book h2 { font-family:var(--font-heading),Georgia,serif; font-size:clamp(1.75rem,3.1vw,2.6rem); letter-spacing:-.035em; line-height:1; text-wrap:balance; margin-top:.15rem; overflow-wrap:anywhere; }
+.ll-book-meta { padding-inline-end: 1rem; display:flex;align-items:center;gap:.45rem;color:var(--ll-link-ink);font:650 .73rem/1.3 var(--font-ui),sans-serif; }
+.ll-index-book .ll-book-author { color:var(--ll-ink); font-style:italic; }
+.ll-index-book .ll-book-details { margin-top:auto; padding-top:.6rem; border-top:1px solid var(--ll-edge); font:600 .74rem/1.5 var(--font-ui),sans-serif; }
+.ll-book-credit { font-size:.84rem; }
+.ll-card-open { position:absolute; z-index:2;inset:0;width:100%;cursor:pointer; }
+.ll-card-open:focus-visible { outline-offset:-4px!important; }
+.ll-interior-card { --ll-stagger: 0ms; }
+.ll-admin { display:grid; min-height:65vh; gap:1rem; }
+.ll-admin-rail { background:var(--ll-paper);border:1px solid var(--ll-edge);min-width:0; }
+.ll-admin-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(8rem,100%),1fr)); gap:.25rem; }
+.ll-admin-links a { min-height:44px; }
+.ll-admin-content { min-width:0; padding: 0 1rem; }
+.ll-admin-content h1 { font-size:clamp(2.25rem,5vw,4.2rem); }
+.ll-admin-content [class*="overflow-x-auto"] { max-width:100%; }
+.ll-action { min-height:44px; padding:.6rem 1rem; display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border:1px solid transparent; background:#0f4c43; color:#fffbf2; font:630 .84rem/1.3 var(--font-ui),sans-serif; transition: background-color 250ms ease; }
+.ll-action:hover,.ll-action-wax { background:#7a2e2a; }
+.ll-action-secondary { background:var(--ll-paper);border-color:var(--ll-edge);color:var(--ll-ink); }
+.ll-action-secondary:hover { background:var(--ll-linen); }
+.ll-action:disabled { opacity:.65;cursor:not-allowed; }
+@media(min-width:64rem) {
+  .ll-admin { grid-template-columns:15rem minmax(0,1fr); gap:2rem; }
+  .ll-admin-links { grid-template-columns:1fr; }
+  .ll-admin-content { padding-inline:0 2rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .ll-folio-copy,.ll-interior-center > .ll-folio-center { animation:ll-rise 420ms ease-out backwards; }
+  .ll-interior-card { animation:ll-rise 480ms ease-out backwards; }
+  .ll-interior-card:nth-child(2) { animation-delay:50ms; }
+  .ll-interior-card:nth-child(3) { animation-delay:100ms; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ll-interior *,.ll-interior *::before,.ll-interior *::after { animation:none!important;transition:none!important; }
+}
+
+.ll-album-dialog { width:min(calc(100% - 2rem),33rem);max-height:calc(100% - 2rem);margin:auto;overflow:auto;border:1px solid var(--ll-thread);background:var(--ll-paper);color:var(--ll-ink); }
+.ll-album-dialog::backdrop { background:#121b18b8; }
+.ll-album-dialog-inner { position:relative;padding:.7rem; }
+.ll-album-dialog :where(button) { min-height:44px; }
+.ll-album-close { position:absolute;right:1rem;top:1rem;display:grid;place-items:center;width:44px;background:var(--ll-paper);border:1px solid var(--ll-edge); }
+@media(prefers-reduced-motion:no-preference) {
+  .ll-interior-entered,.ll-interior-stagger > * { animation:ll-rise 430ms ease-out backwards; }
+  .ll-interior-stagger > :nth-child(2) { animation-delay:55ms; }
+  .ll-interior-stagger > :nth-child(3) { animation-delay:110ms; }
+  .ll-interior-stagger > :nth-child(4) { animation-delay:165ms; }
+}
+main > div:has(.ll-folio[data-ll-legacy]) {
+  background-color:var(--ll-page);
+  background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ll-thread) 12%,transparent) .32px,transparent .55px);
+  background-size:5px 5px;
+  padding-block:clamp(5.85rem,9vw,8rem) clamp(3.75rem,7vw,6rem);
+}
+.ll-folio[data-ll-legacy] h1 { font-family:var(--font-heading),Georgia,serif;font-weight:600;line-height:.95;letter-spacing:-.045em;text-wrap:balance; }
+@media(prefers-reduced-motion:reduce) {
+  main > div:has(.ll-folio[data-ll-legacy]) * { animation:none!important;transition:none!important; }
+}

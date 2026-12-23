@@ -1,12 +1,14 @@
 import type { Metadata } from "next"
 import { SectionHeader } from "@/components/ui/section-header"
-import { Book3D } from "@/components/ui/book-3d"
+import { BookOpen } from "lucide-react"
+import { LibraryCard, LibraryLink } from "@/components/library/primitives"
 
 export const metadata: Metadata = {
   title: "Books",
   description: "Explore books recommended by the Readers of Aurangabad community — curated reads from fellow members.",
 }
 
+// Existing repository recommendations, unchanged from the previous redesign commit.
 const books = [
   { title: "The Alchemist", author: "Paulo Coelho", category: "Fiction", difficulty: "Easy", suggestedBy: "Community Pick", rating: 4.5, pages: 208, summary: "A journey of following your dreams." },
   { title: "Atomic Habits", author: "James Clear", category: "Self-Development", difficulty: "Easy", suggestedBy: "Ananya P.", rating: 4.5, pages: 320, summary: "Small changes, remarkable results." },
@@ -20,46 +22,26 @@ const books = [
 
 export default function BooksPage() {
   return (
-    <div>
-      <div className="py-20 md:py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
-          <SectionHeader
-            title="Books"
-            subtitle="Curated recommendations from our community — find your next read"
-          />
-        </div>
-      </div>
-
-      <div className="bg-library py-16 md:py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 justify-items-center">
-            {books.map((book) => (
-              <div key={book.title} className="flex flex-col items-center">
-                <Book3D
-                  title={book.title}
-                  author={book.author}
-                  category={book.category}
-                  rating={book.rating}
-                  difficulty={book.difficulty}
-                  summary={book.summary}
-                  suggestedBy={book.suggestedBy}
-                />
-                <div className="mt-3 max-w-[120px] text-center">
-                  <h3 className="font-heading text-xs tracking-wide text-[--text-on-library] leading-snug">{book.title}</h3>
-                  <p className="text-[10px] text-[--text-on-library]/70">{book.author}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="py-14 md:py-16">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10 text-center">
-          <p className="text-sm text-[--text-secondary]">
-            Have a book to recommend?{' '}
-            <a href="/contact" className="text-[--accent-brass-text] hover:underline">Suggest it here</a>
-          </p>
+    <div className="ll-interior">
+      <div className="ll-shell">
+        <SectionHeader primary title="Books" subtitle="Curated recommendations from our community — find your next read" />
+        <ul className="ll-book-index">
+          {books.map((book) => (
+            <li key={book.title}>
+              <LibraryCard featured={book.suggestedBy === "Community Pick"} className="ll-index-book">
+                <div className="ll-book-meta"><BookOpen size={16} aria-hidden="true" />{book.category}</div>
+                <h2>{book.title}</h2>
+                <p className="ll-book-author">{book.author}</p>
+                <p>{book.summary}</p>
+                <p className="ll-book-details">{book.difficulty} · {book.pages} pages · {book.rating}/5</p>
+                <p className="ll-book-credit">Suggested by {book.suggestedBy}</p>
+              </LibraryCard>
+            </li>
+          ))}
+        </ul>
+        <div className="ll-index-entry ll-index-cta">
+          <p>Have a book to recommend?</p>
+          <LibraryLink href="/contact">Suggest it here</LibraryLink>
         </div>
       </div>
     </div>
