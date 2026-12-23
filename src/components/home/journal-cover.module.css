@@ -1,13 +1,13 @@
 .journal {
-  --journal-paper: #e8d8b7;
-  --journal-sheet: #f2e6ca;
-  --journal-ink: #2e2119;
-  --journal-muted: #614c3a;
-  --journal-accent: #744a28;
-  --journal-rule: #95714e;
+  --journal-paper: #F5E9D6;
+  --journal-sheet: #FFF7E8;
+  --journal-ink: #30241C;
+  --journal-muted: #594A3B;
+  --journal-accent: #793E43;
+  --journal-rule: #9B7D60;
   --journal-binding: #6b392d;
   --journal-cover-ink: #f4dfaa;
-  --journal-card: #eadabd;
+  --journal-card: #F0E1CC;
   background-color: var(--journal-paper);
   color: var(--journal-ink);
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.91' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.09' filter='url(%23paper)'/%3E%3C/svg%3E");
@@ -92,3 +92,13 @@
   .eyebrow { font-size: .64rem; letter-spacing: .12em; }
 }
 @media (prefers-reduced-motion: reduce) { .openingCover { display: none; animation: none; } }
+
+/* Light only: keep the paper feel in the palette, not in the texture. */
+:global(html:not([data-theme="dark"])) .journal {
+  background-image: none;
+}
+
+:global(html:not([data-theme="dark"])) .intro {
+  font-size: 1rem;
+  line-height: 1.65;
+}
