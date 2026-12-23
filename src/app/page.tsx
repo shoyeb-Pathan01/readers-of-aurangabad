@@ -16,26 +16,26 @@ export default function Home() {
       <style>{`
 
 /* Prevent rotated book surfaces from expanding the scrollable page width. */
-html:not([data-theme="dark"]) .ll-home { overflow-x:clip; }
+html .ll-home { overflow-x:clip; }
 /* Use the available first screen for the book, not empty space over it. */
-html:not([data-theme="dark"]) .ll-home { padding-top:5.7rem; }
-html:not([data-theme="dark"]) .ll-hero { padding-block-start:clamp(.45rem, .8vw, .95rem); }
+html .ll-home { padding-top:5.7rem; }
+html .ll-hero { padding-block-start:clamp(.45rem, .8vw, .95rem); }
 
 /* Open only: show the reverse side of the original cover as a facing page. */
 .ll-quill-verso { display:none; }
-html:not([data-theme="dark"]) .ll-volume {
+html .ll-volume {
   transition:transform 1800ms cubic-bezier(.4,0,.24,1);
 }
-html:not([data-theme="dark"]) .ll-quill-toggle:checked ~ .ll-volume {
+html .ll-quill-toggle:checked ~ .ll-volume {
   transform:translateX(24%) scale(.84);
 }
-html:not([data-theme="dark"]) .ll-quill-verso {
+html .ll-quill-verso {
   display:block; position:absolute; z-index:2; top:1%; bottom:1%; left:5%; width:80%;
   transform-origin:left center; transform:rotate(4deg) rotateY(0deg);
   transform-style:preserve-3d; pointer-events:none;
   transition:transform 1800ms cubic-bezier(.4,0,.24,1);
 }
-html:not([data-theme="dark"]) .ll-quill-toggle:checked ~ .ll-volume .ll-quill-verso {
+html .ll-quill-toggle:checked ~ .ll-volume .ll-quill-verso {
   transform:rotate(4deg) rotateY(-166deg);
 }
 .ll-quill-verso-page {
@@ -46,33 +46,33 @@ html:not([data-theme="dark"]) .ll-quill-toggle:checked ~ .ll-volume .ll-quill-ve
 }
 .ll-quill-verso-page .ll-frame { inset:7%; }
 @media(max-width: 650px) {
-  html:not([data-theme="dark"]) .ll-quill-toggle:checked ~ .ll-volume { transform:translateX(23%) scale(.69); }
+  html .ll-quill-toggle:checked ~ .ll-volume { transform:translateX(23%) scale(.69); }
 }
 @media(prefers-reduced-motion:reduce) {
-  html:not([data-theme="dark"]) :is(.ll-quill-verso,.ll-volume) { transition:none; }
+  html :is(.ll-quill-verso,.ll-volume) { transition:none; }
 }
 
 /* The original book remains the closed state, unmodified in size or artwork. */
 .ll-quill-toggle,.ll-quill-spread,.ll-quill-hit { display:none; }
-html:not([data-theme="dark"]) .ll-quill-toggle { display:block; position:absolute; width:1px; height:1px; opacity:0; }
-html:not([data-theme="dark"]) .ll-quill-hit { display:block; position:absolute; z-index:4; inset:.6rem 11% 1rem; cursor:pointer; border-radius:6px; }
+html .ll-quill-toggle { display:block; position:absolute; width:1px; height:1px; opacity:0; }
+html .ll-quill-hit { display:block; position:absolute; z-index:4; inset:.6rem 11% 1rem; cursor:pointer; border-radius:6px; }
 .ll-quill-hit span { position:absolute; inset:auto 0 -.46rem; text-align:center; font:600 .72rem/1.3 var(--font-ui),Arial,sans-serif; color:var(--ll-link-ink); }
 .ll-quill-hit .ll-quill-close-label,.ll-quill-toggle:checked ~ .ll-quill-hit .ll-quill-open-label { display:none; }
 .ll-quill-toggle:checked ~ .ll-quill-hit .ll-quill-close-label { display:block; }
 .ll-quill-toggle:focus-visible ~ .ll-quill-hit { outline:2px solid var(--ll-focus); outline-offset:6px; }
 
-html:not([data-theme="dark"]) .ll-quill-toggle:checked ~ .ll-volume .ll-quill-spread,
-html:not([data-theme="dark"]) .ll-frontispiece[data-quill-written] .ll-quill-spread {
+html .ll-quill-toggle:checked ~ .ll-volume .ll-quill-spread,
+html .ll-frontispiece[data-quill-written] .ll-quill-spread {
   display:block;
 }
 .ll-quill-spread { position:absolute; inset:10% 11% 12% 15%; z-index:1; }
-html:not([data-theme="dark"]) .ll-volume-face {
+html .ll-volume-face {
   transform-origin:5% center;
   backface-visibility:hidden;
   transition:transform 1800ms cubic-bezier(.4,0,.24,1);
 }
-html:not([data-theme="dark"]) .ll-quill-toggle:checked ~ .ll-volume .ll-volume-face { transform:rotate(4deg) rotateY(-166deg); }
-html:not([data-theme="dark"]) .ll-cover-opening .ll-volume-leaf { animation:none; }
+html .ll-quill-toggle:checked ~ .ll-volume .ll-volume-face { transform:rotate(4deg) rotateY(-166deg); }
+html .ll-cover-opening .ll-volume-leaf { animation:none; }
 .ll-quill-quote {
   position:absolute; z-index:1; inset:43% 8% auto 13%; margin:0; line-height:1.4;
   font-family:var(--font-heading),Georgia,serif; font-style:italic; font-size:clamp(.62rem,2.35vw,1.32rem);
