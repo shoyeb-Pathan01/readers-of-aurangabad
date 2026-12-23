@@ -15,7 +15,7 @@ export default function AdminPage() {
   return (
     <div>
       <div className="flex items-center gap-3 mb-10">
-        <LogoMark className="h-8 w-8 text-[--accent-brass]" />
+        <LogoMark className="h-8 w-8 text-[--accent-brass]" sizes="32px" />
         <div>
           <h1 className="font-heading text-xl tracking-wide text-[--text-primary]">Admin Dashboard</h1>
           <p className="text-xs text-[--text-secondary]">Manage Readers of Aurangabad</p>

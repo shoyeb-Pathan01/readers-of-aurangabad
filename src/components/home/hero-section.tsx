@@ -1,119 +1,54 @@
-"use client"
+import Link from "next/link"
+import { ArrowDown, ArrowRight } from "lucide-react"
+import { LogoMark } from "@/lib/mughal-patterns"
+import styles from "./journal-cover.module.css"
 
-import { ScallopedCorner, DoubleBorderFrame, IwanGateway, LogoMark } from "@/lib/mughal-patterns"
-import { GoldLink } from "@/components/ui/gold-button"
-import { motion } from "framer-motion"
-import { ChevronDown } from "lucide-react"
-import dynamic from "next/dynamic"
-import { useRef } from "react"
-
-const Hero3DScene = dynamic(() => import("@/components/home/hero-3d").then((m) => m.Hero3DScene), { ssr: false })
-
-const stagger = 0.2
-const baseDur = 0.9
+function HeritageFrame() {
+  return (
+    <svg className={styles.arch} viewBox="0 0 900 520" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <defs>
+        <pattern id="cover-jali" width="28" height="28" patternUnits="userSpaceOnUse">
+          <path d="M14 0 28 14 14 28 0 14Z M1 1h26v26H1Z" stroke="currentColor" strokeWidth=".65" />
+          <circle cx="14" cy="14" r="2.2" stroke="currentColor" strokeWidth=".65" />
+        </pattern>
+      </defs>
+      <path d="M25 442V88h115V62h64v26h108m563 354V88H760V62h-64v26H588" stroke="currentColor" />
+      <path d="M38 412V109h93v303zm731 0V109h93v303z" fill="url(#cover-jali)" opacity=".53" stroke="currentColor" />
+      <path d="M154 444V234c0-67 22-97 60-108 26-9 36-27 42-47 42 3 61-11 71-42 44-1 82-10 123-30 41 20 79 29 123 30 10 31 29 45 71 42 6 20 16 38 42 47 38 11 60 41 60 108v210" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M169 444V234c0-60 20-84 52-94 26-8 40-26 46-47 39 1 59-12 72-42 42-1 73-10 111-28 38 18 69 27 111 28 13 30 33 43 72 42 6 21 20 39 46 47 32 10 52 34 52 94v210" stroke="currentColor" opacity=".48" />
+      <path d="M113 441h209c57 0 96 13 128 38 32-25 71-38 128-38h209M113 450h209c57 0 96 14 128 40 32-26 71-40 128-40h209" stroke="currentColor" />
+      <path d="M124 462h197c58 0 98 16 129 40 31-24 71-40 129-40h197" stroke="currentColor" opacity=".5" />
+    </svg>
+  )
+}
 
 export function HeroSection() {
-  const sectionRef = useRef<HTMLElement>(null)
-
-  const scrollNext = () => {
-    const section = sectionRef.current?.nextElementSibling
-    section?.scrollIntoView({ behavior: "smooth" })
-  }
-
   return (
-    <section
-      ref={sectionRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      <Hero3DScene />
-      <div className="absolute inset-0 bg-gradient-to-b from-[--bg-base]/70 via-transparent to-[--bg-base]" />
-
-      <IwanGateway className="relative z-10 mx-auto max-w-5xl px-6 text-center pt-12 pb-6 md:pt-14 md:pb-8">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: baseDur, ease: [0.25, 0.1, 0.25, 1] }}
-        >
-          <LogoMark className="mx-auto h-16 w-16 sm:h-20 sm:w-20 md:h-24 md:w-24 mb-4" />
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.7 }}
-          transition={{ duration: baseDur * 0.7, delay: stagger * 1, ease: "easeOut" }}
-        >
-
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: baseDur, delay: stagger * 2, ease: [0.25, 0.1, 0.25, 1] }}
-        >
-          <div className="relative inline-block px-8 py-4 md:py-6 mt-2">
-            <DoubleBorderFrame className="absolute inset-0 text-[--accent-brass]" />
-            <ScallopedCorner className="top-0 left-0 text-[--accent-brass]" />
-            <ScallopedCorner className="top-0 right-0 text-[--accent-brass] scale-x-[-1]" />
-            <ScallopedCorner className="bottom-0 left-0 text-[--accent-brass] scale-y-[-1]" />
-            <ScallopedCorner className="bottom-0 right-0 text-[--accent-brass] scale-[-1]" />
-            <h1 className="font-heading text-4xl tracking-wider text-[--text-primary] sm:text-5xl md:text-6xl lg:text-6xl leading-tight">
-              Readers of
-              <br />
-              <span className="text-[--accent-brass]">Aurangabad</span>
-            </h1>
+    <section className={styles.hero} aria-labelledby="readers-title">
+      <div className={styles.book}>
+        <HeritageFrame />
+        <div className={styles.titlePage}>
+          <p className={styles.eyebrow}>A reading community in Aurangabad</p>
+          <LogoMark className={styles.seal} sizes="(min-width: 768px) 116px, 84px" decorative />
+          <h1 className={styles.title} id="readers-title">Readers of<br />Aurangabad</h1>
+          <p className={styles.tagline}>Bring a book. Find your people.</p>
+          <p className={styles.intro}>A little quiet reading, a cup of tea, and good conversation. Everyone is welcome.</p>
+          <div className={styles.actions}>
+            <Link className={styles.primary} href="/meetups">
+              See meetup details <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+            <Link className={styles.secondary} href="#inside-the-journal">
+              Turn the page <ArrowDown size={15} aria-hidden="true" />
+            </Link>
           </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: baseDur * 0.7, delay: stagger * 3, ease: "easeOut" }}
-        >
-          <p className="mx-auto mt-4 max-w-2xl font-quote text-lg leading-relaxed italic text-[--text-secondary] sm:text-xl">
-            &ldquo;Igniting the love for reading in Aurangabad — one Sunday, one book, one conversation at a time.&rdquo;
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: baseDur * 0.6, delay: stagger * 4, ease: "easeOut" }}
-        >
-          <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <GoldLink href="/meetups" variant="primary" size="lg">
-              Join a Meetup
-            </GoldLink>
-            <GoldLink href="/community" variant="primary" size="lg">
-              Learn More
-            </GoldLink>
+        </div>
+        <div className={styles.openingCover} aria-hidden="true">
+          <div className={styles.coverFrame}>
+            <span>Readers of<br />Aurangabad</span>
+            <small>A community reading journal</small>
           </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: stagger * 5, ease: "easeOut" }}
-        >
-          <div className="mt-6 flex items-center justify-center gap-3 text-sm text-[--text-secondary]">
-            <span className="inline-block h-px w-10 bg-[--border-hairline]" />
-            Open to all &middot; Free to join
-            <span className="inline-block h-px w-10 bg-[--border-hairline]" />
-          </div>
-        </motion.div>
-      </IwanGateway>
-
-      <motion.button
-        onClick={scrollNext}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-[--accent-brass]"
-        initial={{ opacity: 0, y: -8 }}
-        animate={{ opacity: 0.5, y: 0 }}
-        transition={{ duration: 0.6, delay: stagger * 6, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
-        aria-label="Scroll to next section"
-      >
-        <ChevronDown className="h-7 w-7" />
-      </motion.button>
-
-      <div className="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-t from-[--bg-base] to-transparent z-10" />
+        </div>
+      </div>
     </section>
   )
 }

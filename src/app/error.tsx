@@ -16,7 +16,7 @@ export default function Error({
 
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
-      <LogoMark className="mb-6 h-16 w-16 text-[--accent-brass]" />
+      <LogoMark className="mb-6 h-16 w-16 text-[--accent-brass]" sizes="64px" />
       <h1 className="font-heading text-4xl tracking-wider text-[--accent-brass-text]">Something went wrong</h1>
       <p className="mt-4 text-sm text-[--text-secondary]">
         Even the best libraries have a few mishelved books. Please try again.

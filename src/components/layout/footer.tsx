@@ -9,7 +9,7 @@ export function Footer() {
       <div className="relative z-10 mx-auto max-w-7xl px-6 py-12 sm:px-8 lg:px-10">
           <div className="flex flex-col items-center text-center mb-8">
             <Link href="/" className="flex items-center gap-3 mb-4">
-              <LogoMark className="h-9 w-9" />
+              <LogoMark className="h-9 w-9" sizes="36px" />
               <span className="font-heading text-lg tracking-wider text-[--text-primary]">{SITE_NAME}</span>
               <ExLibrisStamp className="h-6 w-6 text-[--accent-gold-leaf] opacity-70" />
             </Link>

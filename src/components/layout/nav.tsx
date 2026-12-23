@@ -59,7 +59,7 @@ export function Nav() {
           href="/"
           className="group flex items-center gap-3 transition-transform duration-400 hover:scale-[1.02]"
         >
-          <LogoMark className="h-10 w-10 sm:h-11 sm:w-11" />
+          <LogoMark className="h-10 w-10 sm:h-11 sm:w-11" sizes="(min-width: 640px) 44px, 40px" />
           <span className="hidden sm:inline font-heading text-xl tracking-wider text-[--text-primary] transition-colors duration-400 group-hover:text-[--accent-brass]">
             {SITE_NAME}
           </span>

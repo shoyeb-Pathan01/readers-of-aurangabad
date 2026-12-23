@@ -190,14 +190,23 @@ export function DoubleBorderFrame({ className }: { className?: string }) {
   )
 }
 
-export function LogoMark({ className }: { className?: string }) {
+export function LogoMark({
+  className,
+  sizes = "48px",
+  decorative = false,
+}: {
+  className?: string
+  sizes?: string
+  decorative?: boolean
+}) {
   return (
     <Image
       src="/logo.png"
-      alt="Readers of Aurangabad"
-      className={className}
-      width={48}
-      height={48}
+      alt={decorative ? "" : "Readers of Aurangabad"}
+      className={`shrink-0 object-contain ${className ?? ""}`}
+      width={508}
+      height={512}
+      sizes={sizes}
     />
   )
 }
