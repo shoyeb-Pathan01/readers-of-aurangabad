@@ -15,6 +15,36 @@ export default function Home() {
       <HomeMotion />
       <style>{`
 
+
+@media (max-width: 63.99rem) {
+  html .ll-home { padding-top:5.25rem; }
+  html .ll-hero { gap:clamp(.85rem, 2.7vw, 1.6rem); padding-block-end:clamp(1.65rem, 4vw, 2.7rem); }
+  html .ll-hero-copy, html .ll-frontispiece { min-inline-size:0; }
+  html .ll-hero-copy h1 { font-size:clamp(2.48rem, 7.1vw, 5rem); line-height:.94; overflow-wrap:anywhere; }
+  html .ll-hero-copy .ll-intro { font-size:1rem; line-height:1.55; }
+  html .ll-home, html .ll-hero-copy h1 { animation:none; }
+}
+@media (max-width: 44.99rem) {
+  html .ll-hero { gap:.75rem; }
+  html .ll-hero-copy h1 { font-size:clamp(2.42rem, 9.75vw, 4.5rem); }
+  html .ll-hero-copy .ll-tagline { font-size:clamp(1.06rem, 4vw, 1.3rem); }
+  html .ll-frontispiece { padding:.35rem 0 1.05rem; }
+  html .ll-volume { width:min(73%, 16.5rem); }
+  html .ll-quill-toggle:checked ~ .ll-volume { transform:translateX(23%) scale(.72); }
+  html .ll-quill-quote, html .ll-quill-travel { font-size:clamp(.85rem,3.9vw,1.03rem); }
+  html .ll-quill-hit { inset:.3rem 6% .3rem; }
+  html .ll-quill-hit span {
+    inset:auto 0 0; width:max-content; margin-inline:auto; z-index:1;
+    padding:.32rem .64rem; border:1px solid var(--ll-edge); border-radius:999px;
+    background:var(--ll-paper); color:var(--ll-link-ink);
+  }
+}
+@media (min-width: 45rem) and (max-width: 63.99rem) {
+  html .ll-hero { grid-template-columns:minmax(0, 1.12fr) minmax(0,.88fr); }
+  html .ll-volume { width:min(76%, 19rem); }
+  html .ll-quill-toggle:checked ~ .ll-volume { transform:translateX(26%) scale(.72); }
+}
+
 /* Prevent rotated book surfaces from expanding the scrollable page width. */
 html .ll-home { overflow-x:clip; }
 /* Use the available first screen for the book, not empty space over it. */
@@ -135,7 +165,7 @@ html .ll-cover-opening .ll-volume-leaf { animation:none; }
               <ManuscriptFrame />
               <div className="ll-imprint">
                 <span>A community reading journal</span>
-                <LogoMark className="ll-volume-logo" sizes="(min-width: 784px) 196px, 42vw" decorative />
+                <LogoMark className="ll-volume-logo" sizes="(max-width: 448px) 136px, (max-width: 719px) 158px, (max-width: 1023px) 165px, 196px" decorative />
                 <i />
               </div>
             </div>
