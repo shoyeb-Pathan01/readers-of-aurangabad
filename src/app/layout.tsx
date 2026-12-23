@@ -23,6 +23,7 @@ const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
   style: ["normal", "italic"],
   variable: "--type-body",
+  preload: false,
   display: "swap",
 })
 
