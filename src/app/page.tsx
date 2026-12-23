@@ -17,6 +17,9 @@ export default function Home() {
 
 /* Prevent rotated book surfaces from expanding the scrollable page width. */
 html:not([data-theme="dark"]) .ll-home { overflow-x:clip; }
+/* Use the available first screen for the book, not empty space over it. */
+html:not([data-theme="dark"]) .ll-home { padding-top:5.7rem; }
+html:not([data-theme="dark"]) .ll-hero { padding-block-start:clamp(.45rem, .8vw, .95rem); }
 
 /* Open only: show the reverse side of the original cover as a facing page. */
 .ll-quill-verso { display:none; }
