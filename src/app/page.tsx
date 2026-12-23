@@ -13,6 +13,65 @@ export default function Home() {
   return (
     <div className="ll-home">
       <HomeMotion />
+      <style>{`
+.ll-opening-book { display:none; }
+html:not([data-theme="dark"]) .ll-frontispiece { display:none; }
+html:not([data-theme="dark"]) .ll-opening-book {
+  display:grid; position:relative; isolation:isolate; place-items:center;
+  width:min(100%,30rem); margin-inline:auto; --book-move:1750ms; --book-ease:cubic-bezier(.22,.72,.25,1);
+}
+.ll-book-toggle { position:absolute; inline-size:1px; block-size:1px; opacity:0; }
+.ll-book-control {
+  position:relative; display:block; width:100%; aspect-ratio:1.22; cursor:pointer;
+  perspective:1000px; -webkit-tap-highlight-color:transparent;
+}
+.ll-book-toggle:focus-visible + .ll-book-control { outline:2px solid var(--ll-focus); outline-offset:5px; border-radius:4px; }
+.ll-book-cover,.ll-book-side {
+  position:absolute; top:4%; bottom:13%; width:49%; box-sizing:border-box;
+  display:grid; place-content:center; justify-items:center; text-align:center;
+}
+.ll-book-cover {
+  z-index:2; left:25.5%; rotate:3deg; transform-origin:left center;
+  color:#f6f0e1; background:#0f4c43; border:1px solid #28584c; border-radius:3px 7px 7px 3px;
+  box-shadow: .32rem .35rem 0 #d2b789, 0 1.25rem 2rem #382b2840;
+  transition:transform var(--book-move) var(--book-ease),opacity 540ms ease 240ms;
+}
+.ll-book-cover .ll-frame { --ll-thread:#c8a354; --ll-gold:#d4af5f; }
+.ll-book-cover .ll-volume-logo { width:72%; }
+.ll-book-side {
+  border:1px solid #c7a87d; box-shadow:0 .8rem 1rem -.5rem #382b2850,inset 0 0 1.3rem #c7a87d55;
+  transition:transform var(--book-move) var(--book-ease),opacity 350ms ease;
+  opacity:0; backface-visibility:hidden;
+}
+.ll-book-left {
+  left:1%; transform-origin:right center; transform:rotateY(88deg);
+  background:linear-gradient(270deg,#dbc29e 0,#fff5e3 13%,#faf0dc 100%); border-radius:9px 2px 2px 9px;
+}
+.ll-book-right {
+  right:1%; transform-origin:left center; transform:rotateY(-88deg);
+  background:linear-gradient(90deg,#dbc29e 0,#fff5e3 13%,#faf0dc 100%); border-radius:2px 9px 9px 2px;
+}
+.ll-book-toggle:checked + .ll-book-control .ll-book-side { transform:rotateY(0deg); opacity:1; }
+.ll-book-toggle:checked + .ll-book-control .ll-book-cover { transform:rotateY(-118deg); opacity:0; }
+.ll-book-title { font:600 clamp(1rem,3.8vw,1.65rem)/1.12 var(--font-heading),Georgia,serif; color:#29463a; }
+.ll-book-rule { display:block; width:2rem; border-top:1px solid #a48550; margin:0 auto .65rem; }
+.ll-book-control-text {
+  position:absolute; bottom:0; width:100%; text-align:center;
+  font:600 .75rem/1.4 var(--font-ui),Arial,sans-serif; color:var(--ll-link-ink);
+}
+.ll-book-toggle:checked + .ll-book-control .ll-book-control-text { font-size:0; }
+.ll-book-toggle:checked + .ll-book-control .ll-book-control-text::after { content:"Close the book"; font-size:.75rem; }
+.ll-book-thought {
+  position:absolute; z-index:3; top:45.5%; right:7%; width:36%; margin:0; padding:0; translate:0 -50%;
+  font:italic clamp(.8rem,2.15vw,1.15rem)/1.4 var(--font-body),Georgia,serif;
+  color:#30241c; text-align:center; pointer-events:none; opacity:0; visibility:hidden;
+  transition:opacity 240ms ease,visibility 0ms 240ms;
+}
+.ll-book-toggle:checked ~ .ll-book-thought { opacity:1; visibility:visible; transition:opacity 430ms ease 1180ms,visibility 0ms 1180ms; }
+@media(prefers-reduced-motion:reduce) {
+  .ll-opening-book :is(.ll-book-side,.ll-book-cover,.ll-book-thought) { transition:none !important; }
+}
+`}</style>
       <section className="ll-hero ll-shell" aria-labelledby="readers-title">
         <div className="ll-hero-copy">
           <p className="ll-label"><span aria-hidden="true" />A reading community in Aurangabad</p>
@@ -23,6 +82,22 @@ export default function Home() {
             <LibraryLink href="/meetups" solid>See meetup details</LibraryLink>
             <Link href="#inside-the-journal" className="ll-link"><span>Turn the page</span><ArrowDown size={16} aria-hidden="true" /></Link>
           </div>
+        </div>
+        <div className="ll-opening-book">
+          <input type="checkbox" id="ll-open-book" className="ll-book-toggle" />
+          <label htmlFor="ll-open-book" className="ll-book-control">
+            <span className="ll-book-cover" aria-hidden="true">
+              <ManuscriptFrame />
+              <LogoMark className="ll-volume-logo" sizes="(min-width: 784px) 180px, 36vw" decorative />
+            </span>
+            <span className="ll-book-side ll-book-left" aria-hidden="true">
+              <span className="ll-book-rule" />
+              <span className="ll-book-title">Readers of<br />Aurangabad</span>
+            </span>
+            <span className="ll-book-side ll-book-right" aria-hidden="true" />
+            <span className="ll-book-control-text">Open the book</span>
+          </label>
+          <blockquote className="ll-book-thought">“A good book gives us something to think about. Sharing it gives us something to talk about.”</blockquote>
         </div>
         <div className="ll-frontispiece" aria-hidden="true">
           <div className="ll-volume">
