@@ -15,13 +15,16 @@ export default function Home() {
       <HomeMotion />
       <style>{`
 
+/* Prevent rotated book surfaces from expanding the scrollable page width. */
+html:not([data-theme="dark"]) .ll-home { overflow-x:clip; }
+
 /* Open only: show the reverse side of the original cover as a facing page. */
 .ll-quill-verso { display:none; }
 html:not([data-theme="dark"]) .ll-volume {
   transition:transform 1800ms cubic-bezier(.4,0,.24,1);
 }
 html:not([data-theme="dark"]) .ll-quill-toggle:checked ~ .ll-volume {
-  transform:translateX(32%) scale(.88);
+  transform:translateX(24%) scale(.84);
 }
 html:not([data-theme="dark"]) .ll-quill-verso {
   display:block; position:absolute; z-index:2; top:1%; bottom:1%; left:5%; width:80%;
@@ -40,7 +43,7 @@ html:not([data-theme="dark"]) .ll-quill-toggle:checked ~ .ll-volume .ll-quill-ve
 }
 .ll-quill-verso-page .ll-frame { inset:7%; }
 @media(max-width: 650px) {
-  html:not([data-theme="dark"]) .ll-quill-toggle:checked ~ .ll-volume { transform:translateX(26%) scale(.72); }
+  html:not([data-theme="dark"]) .ll-quill-toggle:checked ~ .ll-volume { transform:translateX(23%) scale(.69); }
 }
 @media(prefers-reduced-motion:reduce) {
   html:not([data-theme="dark"]) :is(.ll-quill-verso,.ll-volume) { transition:none; }
