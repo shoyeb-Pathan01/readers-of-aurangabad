@@ -14,6 +14,38 @@ export default function Home() {
     <div className="ll-home">
       <HomeMotion />
       <style>{`
+
+/* Open only: show the reverse side of the original cover as a facing page. */
+.ll-quill-verso { display:none; }
+html:not([data-theme="dark"]) .ll-volume {
+  transition:transform 1800ms cubic-bezier(.4,0,.24,1);
+}
+html:not([data-theme="dark"]) .ll-quill-toggle:checked ~ .ll-volume {
+  transform:translateX(32%) scale(.88);
+}
+html:not([data-theme="dark"]) .ll-quill-verso {
+  display:block; position:absolute; z-index:2; top:1%; bottom:1%; left:5%; width:80%;
+  transform-origin:left center; transform:rotate(4deg) rotateY(0deg);
+  transform-style:preserve-3d; pointer-events:none;
+  transition:transform 1800ms cubic-bezier(.4,0,.24,1);
+}
+html:not([data-theme="dark"]) .ll-quill-toggle:checked ~ .ll-volume .ll-quill-verso {
+  transform:rotate(4deg) rotateY(-166deg);
+}
+.ll-quill-verso-page {
+  position:absolute; inset:0; transform:rotateY(180deg); backface-visibility:hidden;
+  background:linear-gradient(270deg,#e5d7be,#fffdf8 18%,#fffdf9);
+  border:1px solid #c9ae76; border-radius:5px 1px 1px 5px;
+  box-shadow:0 .75rem 1.1rem -.6rem #362c255e;
+}
+.ll-quill-verso-page .ll-frame { inset:7%; }
+@media(max-width: 650px) {
+  html:not([data-theme="dark"]) .ll-quill-toggle:checked ~ .ll-volume { transform:translateX(26%) scale(.72); }
+}
+@media(prefers-reduced-motion:reduce) {
+  html:not([data-theme="dark"]) :is(.ll-quill-verso,.ll-volume) { transition:none; }
+}
+
 /* The original book remains the closed state, unmodified in size or artwork. */
 .ll-quill-toggle,.ll-quill-spread,.ll-quill-hit { display:none; }
 html:not([data-theme="dark"]) .ll-quill-toggle { display:block; position:absolute; width:1px; height:1px; opacity:0; }
@@ -89,6 +121,9 @@ html:not([data-theme="dark"]) .ll-cover-opening .ll-volume-leaf { animation:none
                   <path d="m2 74 7-8" fill="none" stroke="#654324" strokeWidth="1.1"/>
                 </svg></div>
               </div>
+            </div>
+            <div className="ll-quill-verso" aria-hidden="true">
+              <div className="ll-quill-verso-page"><ManuscriptFrame /></div>
             </div>
             <div className="ll-volume-face" aria-hidden="true">
               <ManuscriptFrame />
