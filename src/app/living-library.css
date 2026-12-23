@@ -1,20 +1,20 @@
 /* Living Library: colour tokens describe material, not components. */
 :root {
-  --ll-page: #f6f0e1;
-  --ll-paper: #fffbf2;
-  --ll-ink: #1f1b16;
-  --ll-muted: #544739;
+  --ll-page: #F5E9D6;
+  --ll-paper: #FFF7E8;
+  --ll-ink: #30241C;
+  --ll-muted: #594A3B;
   --ll-emerald: #0f4c43;
   --ll-oxblood: #7a2e2a;
   --ll-gold: #b8913a;
   --ll-link-ink: #0f4c43;
-  --ll-accent-text: #7a2e2a;
-  --ll-edge: #d2c1a5;
-  --ll-thread: #c7ad74;
-  --ll-shadow: #462f1b20;
-  --ll-focus: #7a2e2a;
-  --ll-linen: #eee6d3;
-  --ll-nav: #f6f0e1f7;
+  --ll-accent-text: #793E43;
+  --ll-edge: #CEB99D;
+  --ll-thread: #B99D72;
+  --ll-shadow: #462F1B1C;
+  --ll-focus: #793E43;
+  --ll-linen: #EFE1CB;
+  --ll-nav: #F8EFDEF7;
 }
 [data-theme="dark"] {
   --ll-page: #121b18;
@@ -323,3 +323,10 @@ main > div:has(.ll-folio[data-ll-legacy]) {
 @media(prefers-reduced-motion:reduce) {
   main > div:has(.ll-folio[data-ll-legacy]) * { animation:none!important;transition:none!important; }
 }
+
+/* Light only: a clean reading surface and comfortable type spacing. */
+html:not([data-theme="dark"]) .ll-home { background-image: none; }
+html:not([data-theme="dark"]) .ll-hero-copy h1 { letter-spacing: -.055em; line-height: .94; }
+html:not([data-theme="dark"]) .ll-hero-copy .ll-intro { max-width: 36ch; line-height: 1.63; }
+html:not([data-theme="dark"]) .ll-heading p,
+html:not([data-theme="dark"]) .ll-card p { line-height: 1.56; }
